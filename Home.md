@@ -307,35 +307,17 @@ Utilizamos Access Lists IPv6 para controlar el acceso a los servidores a través
 ## 4. RESULTADOS Y ANÁLISIS
 
 ### 4.1 Pregunta 1
-Tabla subneteo:
-
-![Image 7](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/4bf0d827ddb61bb63d962fbdc61d38f27d1c6941/SubneteoTab.jpg)
-
-Esta tabla describe la configuración de direccionamiento en la red de manera detallada. Cada fila representa una subred específica dentro de cada segmento de la red, y proporciona información esencial para comprender cómo las direcciones IP están asignadas y cómo se divide el espacio de direcciones.
-
-Por ejemplo, en la red "Intranet BOG", la primera fila indica que la subred "172.18.0.0/22" utiliza una máscara de subred "255.255.252.0". Esta máscara permite que existan 1022 direcciones IP disponibles en esa subred. El rango de direcciones IP utilizables en esta subred va desde "172.18.0.1" hasta "172.18.3.254". Lo mismo ocurre con las otras subredes en "Intranet BOG" y también en "Intranet MAD".
-
-En la red "DMZ", la subred "161.130.3.0/28" está configurada con una máscara de subred "255.255.255.240", lo que significa que hay 16 direcciones IP disponibles en total. El rango de direcciones IP va desde "161.130.3.1" hasta "161.130.3.14".
-
-En resumen, esta tabla ofrece una visión rápida y clara de cómo se asignan las direcciones IP en cada subred, cuántas direcciones son utilizables y cuáles son los rangos específicos para cada segmento de la red. Esto facilita la administración y el seguimiento del direccionamiento en la red en general.
-
-Tabla direccionamiento: 
-
-![Image 6](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/7e39e44f8e4c9cb3ce592c280fc8c6d4760daf11/TabDirecciona.jpg)
-
-La tabla de direccionamiento desglosa cómo se han asignado las direcciones IP en la red para diferentes dispositivos y segmentos específicos. Cada fila de la tabla representa un conjunto de dispositivos conectados a una VLAN particular y proporciona información clave sobre su configuración de red. Por ejemplo, en la red Intranet BOG, los dispositivos PC1 a PC3 pertenecen a la VLAN "Guest". Estos dispositivos tienen direcciones IP dentro de la subred 172.18.0.0/22. Por ejemplo, PC1 posee la dirección IP 172.18.0.4, y el rango de direcciones disponibles para esta VLAN abarca desde 172.18.0.4 hasta 172.18.3.254.
-
-La tabla también describe otros dispositivos como impresoras, teléfonos IP y switches, todos vinculados a sus respectivas VLANs y puertos. Esto posibilita la segmentación ordenada de la red, asegurando que los dispositivos dentro de una misma VLAN puedan comunicarse eficientemente entre sí. Además, se detallan conexiones importantes, como los enlaces entre los routers y proveedores de servicios en Internet, lo que contribuye a una comprensión completa de cómo los datos fluyen a través de la red. En resumen, la tabla de direccionamiento es una herramienta esencial para organizar y administrar las direcciones IP en la red, permitiendo un enrutamiento efectivo y una comunicación fluida entre los dispositivos.
+La pregunta se responde en la sección de "Configuración y Verificación" de esta Wiki.
 
 ### 4.2 Pregunta 2
+Todas las herramientas para el óptimo funcionamiento de la red empresarial están explicadas a detalle en la sección de "Configuración y Verificación" de esta Wiki.
 
-Las tablas de direccionamiento presentadas detallan la asignación de direcciones IP en diferentes segmentos de una red empresarial. En ellas, se especifican las subredes, máscaras de subred, rangos de direcciones IP y VLANs correspondientes para dispositivos como PCs, impresoras, servidores y switches en las redes "Intranet BOG", "Intranet MAD" y "DMZ". Este enfoque metódico de direccionamiento es crucial para el funcionamiento fluido de una red empresarial, ya que permite la identificación y comunicación eficiente entre dispositivos, segmentando el tráfico según la función y ubicación. Además, se emplea el protocolo de enrutamiento OSPF (Open Shortest Path First) para garantizar la conectividad en la red de Madrid. OSPF es un protocolo de estado de enlace que calcula las rutas más cortas y actualiza automáticamente la tabla de enrutamiento, permitiendo que la red de Madrid acceda a los servidores a través de un enrutamiento eficiente y confiable.
+### 4.3 Pregunta 3
+Ambos routers se configuran con IPv6 e IPv4 para el uso apropiado del protocolo de Tunneling para comunicarse entre ellos, encapsulando los paquetes IPv6 dentro de un paquete IPv4 para que pueda circular por la red de Internet. Los dos routers tienen configurados el protocolo EIGRP para escoger la mejor ruta por donde enviar los paquetes; este protocolo usa Distance Vector para calcular la ruta optima entre el inicio y el destino, sin necesidad de conocer la topología entera del sistema, sino unicamente a sus vecinos directos.
 
-Para habilitar el acceso a la página web y los servidores DNS, se configuran el servidor web y el servidor DNS en la red DMZ. Se establecen restricciones utilizando listas de control de acceso (ACLs) para determinar qué dispositivos pueden acceder a través de los puertos 80 y 443. Esto se conoce como control de acceso basado en puertos (Port-Based Access Control), y asegura que los usuarios adecuados accedan a los recursos apropiados en función del protocolo utilizado.
+### 4.4 Pregunta 4
+Para revisar el flujo de ambos computadores por los puertos 80 y 443 hacia un servicio web usamos la página web alojada en los servidores de la Zona Desmilitarizada DMZ. El PC1 esta configurado para solo acceder al servidor web por el puerto 80, usando el protocolo http, gracias al Access List configurado en el router R1_BOG. Del mismo modo, el PC6 solo puede acceder a la página web por el puerto 443 usando el protocolo https, esto tambien debido al Access List. 
 
-En la red "Intranet BOG", la asignación de direcciones IP se realiza mediante un servidor DHCP que automáticamente proporciona direcciones IP a dispositivos en la red, garantizando una administración centralizada y eficiente de las direcciones IP. En cambio, en la red "Intranet MAD", el enrutador (router) asume la función de servidor DHCP mediante la configuración de "dhcp pool", permitiendo que los dispositivos de esa red reciban direcciones IP automáticamente.
-
-En conjunto, esta planificación y configuración detallada optimiza la conectividad, seguridad y administración de una red empresarial, permitiendo una comunicación efectiva, acceso a recursos y gestión simplificada de direcciones IP.
 
 
 ***
@@ -343,7 +325,7 @@ En conjunto, esta planificación y configuración detallada optimiza la conectiv
 
 Al ser este nuestro segundo laboratorio, los problemas que se presentaron fueron mas escasos y afectaron menos el progreso de nuestro equipo. Sin embargo, pese a mucha investigación y apoyo como equipo, hubieron desafios dentro del laboratorio que nos frenaron bastante. Dichos retos serán expuestos a continuación, así como nuestros esfuerzos por afrontar cada uno de estos:
 
-Sin duda alguna el mayor hincapié encontrado durante el desarrollo fue con el proceso de Tunneling para conectar las redes de Madrid y Bogota a traves de la red de internet. Éste se nos dificultó gracias a que no teníamos información suficiente de los routers que habia que conectar, ISP_BOG e IPS_ESP, y además tuvimos errores en la implementación, saltándonos comandos como 'tunnel destination', que atrasaron mucho el proceso de configuración y nos obligaron a reiniciar el proceso repetidas veces.
+Sin duda alguna el mayor hincapié encontrado durante el desarrollo fue con el proceso de Tunneling para conectar las redes de Madrid y Bogota a traves de la red de internet. Éste se nos dificultó gracias a que no teníamos información suficiente de los routers que habia que conectar, R1_BOG y R2_ESP, y además tuvimos errores en la implementación, saltándonos comandos como 'tunnel destination', que atrasaron mucho el proceso de configuración y nos obligaron a reiniciar el proceso repetidas veces.
 
 La configuración del Access List de ISP_BOG también nos costó trabajo debido a que el proceso difiere ligeramente para redes IPv6, aunque al final se logró configurar sin mayor problema después de un poco de investigación.
 
