@@ -375,3 +375,15 @@ En conclusión, el grupo de trabajo considera que la presente práctica de labor
 
 [9] Antonio Herrerías (23/02/2015) Configuración de 4 Teléfonos IP de Cisco - Simulación de Packet Tracer [Online]. Available: https://www.youtube.com/watch?v=9CRiZS4l8wg
 
+[10] Netics (18/09/2015) Enrutamiento Estático IPv6 – Cisco Packet Tracer [Online]. Available: https://youtu.be/1UWjNdVv_xc?si=eFB27iKFbgIVpi2C
+
+[11] Tito Hidalgo (14/06/2020) Crear Un Pool DHCPv6 [Online]. Available: https://youtu.be/8oD0paRcovY?si=2lyz0QKW27huBJX0
+
+[12] Ricardo Guevara (19/06/2020) Práctica Con IPv6 En Cisco Packet [Online]. Available: https://youtu.be/hvrEzmHP8Zk?si=3Sghy4JDtSdwp7jF
+
+[13] Man’s IT Lab (27/08/2022) How To Setup DHCPv6 Server From Start To Finish [Online]. Available: https://youtu.be/y7qOOrx4Skg?si=8V9vqencmgezzxdS
+
+[14] Miguelangel Medina (12/06/2023) Configurar Server DHCP En IPv6 Con Estado (Stateful) Y Sin Estado (Stateless) [Online]. Available: https://youtu.be/0d5YsSAKIxg?si=ETFAlP-SZmUT5G9t
+
+[15] Tech Riders -España- (06/02/2019) Configuración IPv6 Packet Tracer [Online]. Available: https://youtu.be/K9GgC5EX2io?si=3ez9ZGCC-RZPu0p0
+
