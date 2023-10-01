@@ -155,8 +155,7 @@ Tabla de direccionamiento:
  
 ***
 
-# Configuración y verificación
-
+## 3. Configuración y verificación
 
 Tabla de direccionamiento:
 
