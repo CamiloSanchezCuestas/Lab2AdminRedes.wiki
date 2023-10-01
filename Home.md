@@ -341,9 +341,13 @@ En conjunto, esta planificación y configuración detallada optimiza la conectiv
 ***
 ## 5. Retos y Recomendaciones del grupo de trabajo
 
-A lo largo de la práctica de laboratorio se presentaron problemas, obstáculos y retos que pudieron frenar la realización del mismo, pero después de hacer la debida investigación dichos retos fueron fáciles de superar. A continuación se exponen los retos que tuvo que enfrentar el grupo de trabajo y que solución encontraron para estos mismos:
+Al ser este nuestro segundo laboratorio, los problemas que se presentaron fueron mas escasos y afectaron menos el progreso de nuestro equipo. Sin embargo, pese a mucha investigación y apoyo como equipo, hubieron desafios dentro del laboratorio que nos frenaron bastante. Dichos retos serán expuestos a continuación, así como nuestros esfuerzos por afrontar cada uno de estos:
 
-Durante el establecimiento de la topología de red empresarial dada por el docente dentro de nuestro archivo .pkt, se nos presentaron obstáculos al trabajar con el router recomendado para la práctica de laboratorio, ya que este no contaba con un puerto designado para el cable serial, el cual es esencial para generar conexión con otros routers. Después de investigar y evaluar soluciones, el grupo de trabajo optó por una actualización de los routers que habilitara la conectividad serial, para hacer de esto posible se apagaron todos los routers y se les agregó el módulo "NM-4A/S". Dicho módulo proporciona los puertos necesarios para el cable serial requerido y así genera la conexión entre routers. Ya con este problema resuelto el grupo de trabajo fue capaz de seguir adelante con la asignación de direcciones IP, tal como se vio en el apartado de montaje.
+Sin duda alguna el mayor hincapié encontrado durante el desarrollo fue con el proceso de Tunneling para conectar las redes de Madrid y Bogota a traves de la red de internet. Éste se nos dificultó gracias a que no teníamos información suficiente de los routers que habia que conectar, ISP_BOG e IPS_ESP, y además tuvimos errores en la implementación, saltándonos comandos como 'tunnel destination', que atrasaron mucho el proceso de configuración y nos obligaron a reiniciar el proceso repetidas veces.
+
+La configuración del Access List de ISP_BOG también nos costó trabajo debido a que el proceso difiere ligeramente para redes IPv6, aunque al final se logró configurar sin mayor problema después de un poco de investigación.
+
+Por último, al ser un sistema más reciente, la busqueda de información referente a rede IPv6 fue bastante ardua. Hay muy pocos puntos de referencia para hacer configuraciones de Access List o EIGRP para estos tipos de redes dado que son menos comunes. Esto tambien pueda deberse a una falta de conocimiento de investigación eficiente por parte de nuestro equipo.
 ***
 ## 6. Conclusiones
 
