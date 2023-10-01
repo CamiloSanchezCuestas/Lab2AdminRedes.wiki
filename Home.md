@@ -75,91 +75,6 @@ Para el caso de esta práctica de laboratorio, la topología de red empresarial 
 ![Image2](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/170ed084f74802b4097dc8350ac9a0eae2121ae3/2.png)
 > Imagen 4 - Topología de red señalizada por redes LAN y WAN.
 
-
-#### 2.3.1 Subneteo
-
-Subneteo para más de 1000 hosts en las redes de Intranet BOG y MAD, y para 10 hosts en la red DMZ:
-
-Para lograr una segmentación eficiente y aprovechar al máximo las direcciones IP disponibles, realizaremos un subneteo en las redes de Intranet BOG y MAD, mientras que en la red DMZ ajustaremos la máscara de subred para adaptarnos a la cantidad de hosts requerida.
-
-Intranet BOG: 172.18.0.0/16: 
-
-Para más de 1000 hosts, necesitamos subredes más pequeñas que un /16. Vamos a usar una máscara de /22 (255.255.252.0), lo que nos brinda 1024 direcciones IP por subred. Las cinco VLANs quedarán segmentadas de la siguiente manera:
-•	Guest (VLAN 10): 172.18.0.0/22
-•	Internal (VLAN 4): 172.18.4.0/22
-•	ServerPrint (VLAN 8): 172.18.8.0/22
-•	VOIP (VLAN 16): 172.18.16.0/22
-•	Native (VLAN 20): 172.18.20.0/22
-
-Intranet MAD: 10.2.0.0/8:
-
-Al igual que en BOG, utilizaremos subredes /22 para alojar más de 1000 hosts. Las cinco VLANs quedarán segmentadas así:
-•	Guest (VLAN 10): 10.2.0.0/22
-•	Internal (VLAN 4): 10.2.4.0/22
-•	ServerPrint (VLAN 8): 10.2.8.0/22
-•	VOIP (VLAN 16): 10.2.16.0/22
-•	Native (VLAN 20): 10.2.20.0/22
-
-DMZ: 161.130.3.0/24:
-Dado que solo necesitamos 10 direcciones IP, podemos ajustar la máscara de subred a /28 (255.255.255.240). Esto nos proporciona 16 direcciones IP, de las cuales 14 son utilizables para hosts.
-
-Tabla de Subneteo: 
-
-![Imagen 3](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/4bf0d827ddb61bb63d962fbdc61d38f27d1c6941/SubneteoTab.jpg)
-> Imagen 5 - Tabla subneteo de direcciones IPv4 - .
-
-
-#### Direccionamiento
-
-En la arquitectura de red detallada en la tabla de direccionamiento, se establece un esquema de asignación de direcciones IP para distintos dispositivos y redes, tanto en la Intranet de Bogotá (BOG) como en la Intranet de Madrid (MAD), así como en la zona de la Demilitarized Zone (DMZ) y enlaces de Internet. A continuación, se proporciona una descripción detallada de este direccionamiento:
-
-Intranet BOG:
-
-Guest VLAN (VLAN 10): Los dispositivos PC1 a PC3 están asignados a esta VLAN. Cada uno recibe direcciones IP de la subred 172.18.0.0/22, lo que permite hasta 1022 hosts. Por ejemplo, PC1 tiene la dirección IP 172.18.0.4 y el rango de hosts disponibles es de 172.18.0.4 a 172.18.3.254.
-
-Internal VLAN (VLAN 4): Los dispositivos PC2 a PC4 se encuentran en esta VLAN, con direcciones IP de la subred 172.18.4.0/22. Por ejemplo, PC2 tiene la dirección IP 172.18.4.4 y el rango de hosts disponibles es de 172.18.4.4 a 172.18.7.254.
-
-ServerPrint VLAN (VLAN 8): Las impresoras y el servidor DHCP están asignados a esta VLAN. Por ejemplo, Printer0 tiene la dirección IP 172.18.8.4 y el rango de hosts disponibles es de 172.18.8.4 a 172.18.11.254.
-
-VOIP VLAN (VLAN 16): Los teléfonos IP se encuentran en esta VLAN, con direcciones IP de la subred 172.18.16.0/22. Por ejemplo, IP phone0 tiene la dirección IP 172.18.16.1 y el rango de hosts disponibles es de 172.18.16.1 a 172.18.19.254.
-
-Switches y Enrutador (VLANs 10, 4, 8, 16, 20): Los switches SW1, SW2, SW3_intranet y el enrutador R1_BOG están conectados a múltiples VLANs. Sus direcciones IP y máscaras de subred se configuran para permitir la comunicación en las respectivas VLANs.
-
-Intranet MAD:
-
-Guest VLAN (VLAN 10): Los dispositivos PC5 a PC8 están asignados a esta VLAN. Cada uno recibe direcciones IP de la subred 10.2.0.0/22. Por ejemplo, PC5 tiene la dirección IP 10.2.0.4 y el rango de hosts disponibles es de 10.2.0.4 a 10.2.3.254.
-
-Internal VLAN (VLAN 4): Los dispositivos PC6 y PC7 se encuentran en esta VLAN, con direcciones IP de la subred 10.2.4.0/22. Por ejemplo, PC6 tiene la dirección IP 10.2.4.4 y el rango de hosts disponibles es de 10.2.4.4 a 10.2.7.254.
-
-ServerPrint VLAN (VLAN 8): Las impresoras están asignadas a esta VLAN, con direcciones IP de la subred 10.2.8.0/22. Por ejemplo, Printer2 tiene la dirección IP 10.2.8.4 y el rango de hosts disponibles es de 10.2.8.4 a 10.2.11.254.
-
-VOIP VLAN (VLAN 16): Los teléfonos IP se encuentran en esta VLAN, con direcciones IP de la subred 10.2.16.0/22. Por ejemplo, IP phone2 tiene la dirección IP 10.2.16.4 y el rango de hosts disponibles es de 10.2.16.4 a 10.2.19.254.
-
-Switches y Multilayer Switch (VLANs 10, 4, 8, 16, 20): Los switches SW4, SW5, MSW0_intranet y el multilayer switch están conectados a múltiples VLANs y su configuración se adapta a la asignación de direcciones en cada VLAN.
-
-DMZ:
-
-Vlan1 (DMZ): El switch SW_DMZ está en esta VLAN con la dirección IP 161.130.3.1 y máscara de subred 255.255.255.240.
-
-Web_Server y DNS server: Cada uno de estos servidores está asignado a una dirección IP específica en la red DMZ (161.130.3.2 y 161.130.3.3), con máscara de subred 255.255.255.240.
-
-Internet:
-
-R1_BOG, ISP_BOG, ISP_NET, ISP_ESP: Los enrutadores y proveedores de servicios están configurados con direcciones IP y máscaras de subred adecuadas para su función en la red.
-En resumen, este detallado esquema de direccionamiento permite una distribución eficiente de direcciones IP en función de las necesidades específicas de cada red y VLAN
-
-Tabla de direccionamiento: 
-
-![Image 4](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/7e39e44f8e4c9cb3ce592c280fc8c6d4760daf11/TabDirecciona.jpg)
-> Imagen 6 - Tabla direccionamiento de la red.
- 
-***
-
-## 3. Configuración y verificación
-
-![image](https://github.com/CamiloSanchezCuestas/Lab2AdminRedes/assets/110070037/625051e8-4c12-4723-b753-53f52e743936)
-> Imagen 7 - Tabla de direccionamiento IPv6.
-
 ### 3.1. Subneteo
 
 #### 3.1.1. Paso 1: Selección del Rango de Direcciones IPv6:
@@ -196,7 +111,13 @@ Para las otras redes la tabla queda de la siguiente manera:
 ![image](https://github.com/CamiloSanchezCuestas/Lab2AdminRedes/assets/110070037/0348f4ed-632a-4a0c-8f86-055639654b78)
 
 
- 
+***
+
+## 3. Configuración y verificación
+
+![image](https://github.com/CamiloSanchezCuestas/Lab2AdminRedes/assets/110070037/625051e8-4c12-4723-b753-53f52e743936)
+> Imagen 5 - Tabla de direccionamiento IPv6.
+
 ### 3.2. DHCPv6:
 
 Para habilitar la configuración automática de redes IPv6 en nuestra topología, hemos empleado el servicio DHCPv6. En particular, en la red de Bogotá, disponemos de un servidor dedicado que opera este servicio con el propósito de asignar direcciones IPv6 de manera automática a todos los dispositivos que se conecten a la red. La configuración de este servidor no se limita únicamente a la asignación de direcciones IPv6; también nos permite ofrecer información crucial, como la puerta de enlace (Gateway) y los servidores DNS pertinentes.
