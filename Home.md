@@ -75,21 +75,21 @@ Para el caso de esta práctica de laboratorio, la topología de red empresarial 
 ![Image2](https://github.com/CamiloSanchezCuestas/PrimerLab/blob/170ed084f74802b4097dc8350ac9a0eae2121ae3/2.png)
 > Imagen 4 - Topología de red señalizada por redes LAN y WAN.
 
-### 3.1. Subneteo
+#### 2.3.1. Subneteo
 
-#### 3.1.1. Paso 1: Selección del Rango de Direcciones IPv6:
+##### 2.3.1.1. Paso 1: Selección del Rango de Direcciones IPv6:
 
 Elegimos el rango de direcciones IPv6 2001:1200:A2::/64 como nuestro punto de partida. Este rango nos brinda suficiente espacio para asignar subredes a cada una de nuestras VLANs.
 
-#### 3.1.2. Paso 2: Determinación de la Cantidad de Subredes Requeridas:
+##### 2.3.1.2 Paso 2: Determinación de la Cantidad de Subredes Requeridas:
 
 Identificamos las VLANs que necesitamos y determinamos la cantidad de subredes necesarias, en nuestro caso, cinco subredes para Guest, Internal, ServerPrint, VOIP y Native.
 
-#### 3.1.3. Paso 3: Cálculo de la Máscara de Subred:
+##### 2.3.1.3 Paso 3: Cálculo de la Máscara de Subred:
 
 Para dividir el rango de direcciones en subredes más pequeñas, calculamos la máscara de subred adecuada. Dado que estamos utilizando /64 por defecto en IPv6, decidimos asignar /64 a cada una de nuestras subredes.
 
-#### 3.1.4. Paso 4: Asignación de Direcciones IPv6 a las Subredes:
+##### 2.3.1.4 Paso 4: Asignación de Direcciones IPv6 a las Subredes:
 
 Dividimos el rango 2001:1200:A2::/64 en cinco subredes con las siguientes direcciones base:
 
@@ -118,10 +118,9 @@ Para las otras redes la tabla queda de la siguiente manera:
 ![image](https://github.com/CamiloSanchezCuestas/Lab2AdminRedes/assets/110070037/625051e8-4c12-4723-b753-53f52e743936)
 > Imagen 5 - Tabla de direccionamiento IPv6.
 
-### 3.2. DHCPv6:
+### 3.1. DHCPv6:
 
 Para habilitar la configuración automática de redes IPv6 en nuestra topología, hemos empleado el servicio DHCPv6. En particular, en la red de Bogotá, disponemos de un servidor dedicado que opera este servicio con el propósito de asignar direcciones IPv6 de manera automática a todos los dispositivos que se conecten a la red. La configuración de este servidor no se limita únicamente a la asignación de direcciones IPv6; también nos permite ofrecer información crucial, como la puerta de enlace (Gateway) y los servidores DNS pertinentes.
-
 
 A continuación, presentamos la estructura del servidor DHCP, que se encuentra diseñado de la siguiente manera:
 
@@ -139,18 +138,18 @@ En este caso este sería para asignarle automáticamente la dirección ipv6 a al
 
 En aras de garantizar que cada dispositivo tenga acceso a su VLAN correspondiente, se procedió a configurar minuciosamente cada uno de los switches involucrados en ambas redes. Es importante destacar que, en este escenario, la configuración aplicada a los switches de ambas redes fue idéntica.
 
-### 3.3. Configuración de las VLANs:
+### 3.2. Configuración de las VLANs:
 
 La configuración de las VLANs se expone como una etapa fundamental en el proceso. Después de su creación, los puertos que enlazan con otros switches o con el router se establecen en modo "trunk". Esto permite que todos los dispositivos asociados a dichos puertos tengan acceso sin restricciones a todas las VLANs. Por otra parte, para los dispositivos que únicamente necesitan conectarse a una VLAN en particular, se configuran los puertos en modo "acceso". Esta configuración puntual desempeña un papel crítico al informar al servidor DHCPv6 sobre la pertenencia de cada dispositivo a su respectiva red.
 
-#### 3.3.1. Ventajas de esta Configuración:
+#### 3.2.1. Ventajas de esta Configuración:
 
 Esta estrategia de configuración garantiza una gestión eficaz de las VLANs y optimiza el despliegue de recursos en la red. Al asignar puertos en modo "trunk" para interconexiones y puertos en modo "acceso" para dispositivos individuales, se logra un equilibrio entre la seguridad y la accesibilidad. Además, facilita el trabajo del servidor DHCPv6 al identificar claramente a qué red pertenece cada dispositivo, lo que resulta en una asignación de direcciones IPv6 más precisa y eficiente.
 
 En resumen, la configuración de las VLANs desempeña un papel crítico en la organización y eficiencia de la red. La decisión de utilizar puertos en modo "trunk" o "acceso" se basa en las necesidades específicas de cada dispositivo y VLAN. Este enfoque no solo mejora la seguridad de la red al limitar el acceso solo a las VLANs pertinentes, sino que también optimiza el funcionamiento del servidor DHCPv6 al brindarle información precisa sobre la afiliación de los dispositivos a cada red. En última instancia, esta configuración contribuye a una red más eficiente y segura para todos los usuarios y dispositivos involucrados.
 
 
-### 3.4. Enrutamiento EIGRP 1 y EIGRPv6 
+### 3.3. Enrutamiento EIGRP 1 y EIGRPv6 
 
 A continuación, se detalla la configuración realizada en los enlaces seriales entre los routers interconectados. Para esta configuración, se optó por asignar direcciones IPv4 pertenecientes a la red 190.90.2.0/24, las cuales se sometieron a un proceso de subneteo. Como resultado, se obtuvieron las siguientes redes disponibles:
 
@@ -187,7 +186,7 @@ En el caso de ipv6 el comando es #show ipv6 eigrp neigh que por ejemplo en el ro
 
 ![image](https://github.com/CamiloSanchezCuestas/Lab2AdminRedes/assets/110070037/99787ad6-4d0f-4f4f-9d57-075ad920d778)
 
-### 3.5. Creación de túnel IPv6IP ISATAP:
+### 3.4. Creación de túnel IPv6IP ISATAP:
 
 La configuración del túnel ha sido un paso crucial en nuestra implementación, donde hemos empleado el protocolo IPv6IP ISATAP. Para comprender a fondo esta elección, es importante definir el protocolo ISATAP y su función en este contexto.
 
@@ -195,15 +194,15 @@ Protocolo ISATAP (Intra-Site Automatic Tunnel Addressing Protocol):
 
 ISATAP es un protocolo que se utiliza para permitir la comunicación entre dispositivos IPv6 a través de redes IPv4. Su función principal es la de facilitar la transición de IPv4 a IPv6 en entornos donde coexisten ambas versiones de IP. ISATAP logra esto creando túneles virtuales que encapsulan paquetes IPv6 en paquetes IPv4 para su tránsito a través de una red IPv4.
 
-#### 3.5.1. Configuración del Túnel:
+#### 3.4.1. Configuración del Túnel:
 
 En nuestro caso, hemos configurado un túnel entre los routers ISP_BOG e ISP_ESP para permitir que los paquetes IPv6 atraviesen una red IPv4 de manera eficiente. El proceso de configuración implica varios pasos.
 
-##### 3.5.1.1. Paso 1: Asignación de ID al Túnel:
+##### 3.4.1.1. Paso 1: Asignación de ID al Túnel:
 
 Para iniciar, asignamos un identificador (ID) al túnel, en este caso, hemos utilizado ID=0. El comando empleado para activar el túnel es "#interface tunnel 0."
 
-##### 3.5.1.2. Paso 2: Configuración de Parámetros del Túnel:
+##### 3.4.1.2. Paso 2: Configuración de Parámetros del Túnel:
 
 A continuación, configuramos los siguientes parámetros del túnel:
 
@@ -229,7 +228,7 @@ Esta configuración permite que los paquetes IPv6 sean encapsulados en paquetes 
 
 El uso de ISATAP en esta implementación es esencial para habilitar la coexistencia de IPv4 e IPv6 y garantizar la conectividad sin problemas de los dispositivos en nuestra red.
 
-### 3.6. Enrutamiento para direcciones ipv6:
+### 3.5. Enrutamiento para direcciones ipv6:
 
 En el contexto de nuestro proyecto, se ha vuelto esencial implementar el enrutamiento IPv6, ya que es necesario direccionar de manera efectiva los paquetes hacia destinos específicos. En particular, en este laboratorio, se nos ha requerido redirigir los paquetes generados tanto en la red de Madrid como en la red de Bogotá hacia nuestros servidores. Este redireccionamiento se hace necesario debido a que los dispositivos en ambas redes requieren acceder a un sitio web alojado en los servidores. Para lograr este enrutamiento IPv6, utilizamos el comando "ipv6 route".
 
@@ -249,7 +248,7 @@ ipv6 route [Dirección de Destino] [Próximo Salto]
 
 Esto asegura que los paquetes generados en las redes de Madrid y Bogotá sean dirigidos correctamente hacia los servidores. Los dispositivos en ambas redes pueden acceder al sitio web alojado en los servidores, ya que el enrutamiento IPv6 les proporciona la guía necesaria para alcanzar su destino.
 
-### 3.7. Verificación de las Rutas con "#show ipv6 routes":
+### 3.6. Verificación de las Rutas con "#show ipv6 routes":
 
 Para verificar la correcta configuración de las rutas IPv6 en nuestros routers, utilizamos el comando "#show ipv6 routes". Este comando nos muestra una lista detallada de las rutas configuradas en el router y proporciona información crucial sobre las rutas, como la dirección de destino, la métrica y el próximo salto. Un ejemplo de cómo se visualiza esto en el router ISP_BOG se muestra a continuación:
 
@@ -257,7 +256,7 @@ Para verificar la correcta configuración de las rutas IPv6 en nuestros routers,
 
 Este comando es fundamental para asegurarse de que las rutas estén configuradas correctamente y de que el enrutamiento IPv6 funcione sin problemas en nuestra red. De esta manera, garantizamos que los dispositivos en las redes de Madrid y Bogotá puedan acceder sin dificultades al recurso web hospedado en nuestros servidores.
 
-### 3.8. Access list IPv6:
+### 3.7. Access list IPv6:
 
 En la etapa actual de nuestro proyecto, hemos asegurado la disponibilidad de la página web alojada en nuestros servidores y hemos verificado que todos los dispositivos pueden acceder a ella sin dificultades utilizando el nombre de dominio "cadasa.net".
 
@@ -271,12 +270,12 @@ Configuración de Access List IPv6:
 
 El proceso para lograr esta configuración implica varios pasos:
 
-#### 3.8.1. Paso 1: Creación de la Access List IPv6:
+#### 3.7.1. Paso 1: Creación de la Access List IPv6:
 
 Primero, creamos una Access List IPv6 utilizando el comando "#ipv6 access-list [nombre]". En nuestro caso, hemos nombrado la Access List como "HTTP-HTTPS."
 
 
-#### 3.8.2. Paso 2: Definición de las Reglas de Acceso:
+#### 3.7.2. Paso 2: Definición de las Reglas de Acceso:
 
 A continuación, definimos las reglas dentro de la Access List para restringir el acceso a ciertas redes a través de determinados puertos. Para el caso de PC1 y PC3 en la red de Bogotá, la configuración se vería de la siguiente manera:
 
